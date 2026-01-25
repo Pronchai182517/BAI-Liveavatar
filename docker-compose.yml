@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  gateway:
+    build: ./gateway
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      # Override these with your actual keys or use a .env file
+      - LIVEAVATAR_API_KEY=${LIVEAVATAR_API_KEY}
+      - LIVEAVATAR_AVATAR_ID=${LIVEAVATAR_AVATAR_ID}
+      - LIVEAVATAR_VOICE_ID=${LIVEAVATAR_VOICE_ID}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/google-credentials.json
+    volumes:
+      # Mount google credentials so the container can access it
+      - ./gateway/google-credentials.json:/app/google-credentials.json:ro
+      - ./gateway/.env:/app/.env
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:3001
+    depends_on:
+      - gateway
