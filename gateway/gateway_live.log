@@ -1,0 +1,66 @@
+
+> start
+> node dist/server.js
+
+🔧 Fixing GOOGLE_APPLICATION_CREDENTIALS to: /Git/BAI-liveavatar/gateway/google-credentials.json
+🤖 Gemini Service Initialized with model: gemini-3-pro-preview
+🚀 Gateway running on http://localhost:3001
+🔄 Starting LiveAvatar session...
+🔎 createSessionToken response: {
+  code: 1000,
+  data: {
+    session_id: '2e4a8430-225f-4102-b8d3-99eb902e76f6',
+    session_token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYTg0Yzg2MzhmNDM0ZjU4ODI0MzkxMDc5YmM2ODNmMCIsInNlc3Npb25faWQiOiIyZTRhODQzMC0yMjVmLTQxMDItYjhkMy05OWViOTAyZTc2ZjYiLCJzb3VyY2UiOiJBUEkiLCJzdGFydF9zZXNzaW9uX2RhdGEiOnsibW9kZSI6IkZVTEwiLCJhdmF0YXJfaWQiOiI5NjUwYTc1OC0xMDg1LTRkNDktOGJmMy1mMzQ3NTY1ZWMyMjkiLCJpc19zYW5kYm94IjpmYWxzZSwiYXZhdGFyX3BlcnNvbmEiOnsidm9pY2VfaWQiOiJiMTM5YThmZS03MjQwLTQ0NTQtYWMzNy04YzY4YWViY2VlNDEiLCJjb250ZXh0X2lkIjpudWxsLCJsYW5ndWFnZSI6ImVuIn0sImludGVyYWN0aXZpdHlfdHlwZSI6IkNPTlZFUlNBVElPTkFMIn0sImV4cCI6MTc2OTM2ODA1OH0.D83Lb5rc-FvxXSGQQAGC5WcfQhZFfu9SXyom9K1eZdk'
+  },
+  message: 'Session token created successfully'
+}
+✅ Session created: 2e4a8430-225f-4102-b8d3-99eb902e76f6
+🔎 startSession response: {
+  code: 1000,
+  data: {
+    session_id: '2e4a8430-225f-4102-b8d3-99eb902e76f6',
+    livekit_url: 'wss://heygen-feapbkvq.livekit.cloud',
+    livekit_client_token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3Njk0NDM2NTksImlzcyI6IkFQSVByREUyNXZZRldERyIsIm5hbWUiOiJjbGllbnQiLCJuYmYiOjE3NjkzNTcyNTksInN1YiI6ImNsaWVudCIsInZpZGVvIjp7ImNhblB1Ymxpc2giOnRydWUsImNhblB1Ymxpc2hEYXRhIjp0cnVlLCJjYW5TdWJzY3JpYmUiOnRydWUsInJvb20iOiJmOGMyNmNhOS1mYTA3LTExZjAtYTVhYS0xNmQ4NDZiZTE1Y2UiLCJyb29tSm9pbiI6dHJ1ZX19.8ylFU2tbFWlMS3DuQvogExnnyx8c6cA1cC9Wty6I3sg',
+    livekit_agent_token: null,
+    max_session_duration: 1200,
+    ws_url: null
+  },
+  message: 'Session created successfully'
+}
+✅ Session started (FULL mode). LiveKit URL: wss://heygen-feapbkvq.livekit.cloud
+📩 Received chat: "สวัสดี" (speed: 1)
+🤖 Generating content with gemini-3-pro-preview...
+🤖 Gemini reply: "เจริญพรนะโยม ขอให้วันนี้เป็นวันที่ใจสงบและเบิกบาน หากมีเรื่องทุกข์ใจหรือมีข้อสงสัยในธรรมะ อยากจะสนทนากับอาตมา ก็เชิญบอกกล่าวได้เลยนะ"
+🎙️ [Botnoi] Converting text: "เจริญพรนะโยม ขอให้วันนี้เป็นวั..." (Speaker: 1)
+🔗 [Botnoi] Received URL: https://botnoi-dictionary.s3.amazonaws.com/497542a8cec4595b62d3facb2f625d2cf8a936a85845a92760aaea97e485eac7_01252026160801816192.mp3
+✅ [Botnoi] Downloaded 462298 bytes
+🔄 Starting LiveAvatar session...
+🔎 createSessionToken response: {
+  code: 1000,
+  data: {
+    session_id: '5216d253-242c-402a-9605-08cf8db3da84',
+    session_token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYTg0Yzg2MzhmNDM0ZjU4ODI0MzkxMDc5YmM2ODNmMCIsInNlc3Npb25faWQiOiI1MjE2ZDI1My0yNDJjLTQwMmEtOTYwNS0wOGNmOGRiM2RhODQiLCJzb3VyY2UiOiJBUEkiLCJzdGFydF9zZXNzaW9uX2RhdGEiOnsibW9kZSI6IkZVTEwiLCJhdmF0YXJfaWQiOiI5NjUwYTc1OC0xMDg1LTRkNDktOGJmMy1mMzQ3NTY1ZWMyMjkiLCJpc19zYW5kYm94IjpmYWxzZSwiYXZhdGFyX3BlcnNvbmEiOnsidm9pY2VfaWQiOiJiMTM5YThmZS03MjQwLTQ0NTQtYWMzNy04YzY4YWViY2VlNDEiLCJjb250ZXh0X2lkIjpudWxsLCJsYW5ndWFnZSI6ImVuIn0sImludGVyYWN0aXZpdHlfdHlwZSI6IkNPTlZFUlNBVElPTkFMIn0sImV4cCI6MTc2OTM2ODEwMH0.viODGdOTtDv5CLo_D43VysxoysYhLxsVwaVAz49iSSU'
+  },
+  message: 'Session token created successfully'
+}
+✅ Session created: 5216d253-242c-402a-9605-08cf8db3da84
+🔎 startSession response: {
+  code: 1000,
+  data: {
+    session_id: '5216d253-242c-402a-9605-08cf8db3da84',
+    livekit_url: 'wss://heygen-feapbkvq.livekit.cloud',
+    livekit_client_token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3Njk0NDM3MDEsImlzcyI6IkFQSVByREUyNXZZRldERyIsIm5hbWUiOiJjbGllbnQiLCJuYmYiOjE3NjkzNTczMDEsInN1YiI6ImNsaWVudCIsInZpZGVvIjp7ImNhblB1Ymxpc2giOnRydWUsImNhblB1Ymxpc2hEYXRhIjp0cnVlLCJjYW5TdWJzY3JpYmUiOnRydWUsInJvb20iOiIxMTlkNzYwOC1mYTA4LTExZjAtODM1MC1kNjZhOGM3YjgzOTMiLCJyb29tSm9pbiI6dHJ1ZX19.jFqrYk8gMNlUh0JqWonXtbFApdE5FEbNOV852BEux_k',
+    livekit_agent_token: null,
+    max_session_duration: 1200,
+    ws_url: null
+  },
+  message: 'Session created successfully'
+}
+✅ Session started (FULL mode). LiveKit URL: wss://heygen-feapbkvq.livekit.cloud
+📩 Received chat: "ตอนนี้ฉันได้ยินเสียงคุณพูดมั่วไม่เป็นภาษาเลย" (speed: 1)
+🤖 Generating content with gemini-3-pro-preview...
+🤖 Gemini reply: "เจริญพรนะโยม หากเสียงของอาตมาทำให้โยมสับสนต้องขออภัยด้วย บางครั้งความขัดข้องก็เกิดขึ้นได้เป็นธรรมดาของโลกเหมือนจิตที่บางทีก็ไม่นิ่ง โยมลองใจเย็นๆ แล้วเรามาเริ่มสนทนากันใหม่นะ อาตมาอยู่นี่พร้อมสนทนาธรรมกับโยมเสมอ"
+🎙️ [Botnoi] Converting text: "เจริญพรนะโยม หากเสียงของอาตมาท..." (Speaker: 1)
+🔗 [Botnoi] Received URL: https://botnoi-dictionary.s3.amazonaws.com/497542a8cec4595b62d3facb2f625d2cf8a936a85845a92760aaea97e485eac7_01252026160852712536.mp3
+✅ [Botnoi] Downloaded 751066 bytes
+Killed

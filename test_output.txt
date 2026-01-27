@@ -1,0 +1,30 @@
+Note: Unnecessary use of -X or --request, POST is already inferred.
+* Host localhost:3001 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying [::1]:3001...
+* Connected to localhost (::1) port 3001
+> POST /api/chat HTTP/1.1
+> Host: localhost:3001
+> User-Agent: curl/8.5.0
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 103
+> 
+} [103 bytes data]
+100   103    0     0  100   103      0    509 --:--:-- --:--:-- --:--:--   507< HTTP/1.1 500 Internal Server Error
+< X-Powered-By: Express
+< Access-Control-Allow-Origin: *
+< Content-Type: application/json; charset=utf-8
+< Content-Length: 52
+< ETag: W/"34-bjsABrlETHo6GfIiTDxii/g8QA4"
+< Date: Mon, 26 Jan 2026 06:00:46 GMT
+< Connection: keep-alive
+< Keep-Alive: timeout=5
+< 
+{ [52 bytes data]
+100   155  100    52  100   103     58    116 --:--:-- --:--:-- --:--:--   174
+* Connection #0 to host localhost left intact
+{"error":"Speak failed: {\"detail\":\"Not Found\"}"}

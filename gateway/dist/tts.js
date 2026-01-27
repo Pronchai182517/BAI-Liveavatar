@@ -8,7 +8,7 @@ const client = new TextToSpeechClient();
  * Convert text to PCM audio (base64 encoded)
  * @param text - Text to convert to speech
  * @param speed - Speaking rate (0.25 to 4.0, default 1.0)
- * @returns Base64-encoded Audio (Linear16 PCM)
+ * @returns Base64-encoded Audio (MP3)
  */
 export async function textToSpeech(text, speed = 1.0) {
     try {
@@ -19,14 +19,11 @@ export async function textToSpeech(text, speed = 1.0) {
             input: { text },
             voice: {
                 languageCode: 'th-TH',
-                name: 'th-TH-Standard-A',
+                name: 'th-TH-Chirp3-HD-Puck', // Male voice
                 ssmlGender: 'MALE',
             },
             audioConfig: {
-                // CHANGED: Use LINEAR16 for raw PCM data instead of MP3
-                audioEncoding: 'LINEAR16',
-                // ADDED: Explicitly request 24kHz to match your LiveAvatar requirement
-                sampleRateHertz: 24000,
+                audioEncoding: 'MP3',
                 speakingRate,
             },
         };
@@ -42,6 +39,8 @@ export async function textToSpeech(text, speed = 1.0) {
     }
     catch (error) {
         console.error('❌ TTS Error:', error.message);
+        // Do not rethrow to avoid crashing, just return null handling in caller? 
+        // Caller expects string, so we throw.
         throw error;
     }
 }

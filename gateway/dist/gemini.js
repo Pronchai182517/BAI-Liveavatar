@@ -1,7 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { config } from "./config.js";
 // Use user-specified model
-const MODEL_NAME = "gemini-3-pro-preview";
+const MODEL_NAME = "gemini-2.0-flash";
 const genAI = new GoogleGenerativeAI(config.GEMINI_API_KEY || "key-placeholder");
 const model = genAI.getGenerativeModel({ model: MODEL_NAME });
 console.log(`🤖 Gemini Service Initialized with model: ${MODEL_NAME}`);

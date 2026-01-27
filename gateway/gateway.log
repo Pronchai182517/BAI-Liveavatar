@@ -1,0 +1,8 @@
+
+> start
+> node dist/server.js
+
+🔧 Fixing GOOGLE_APPLICATION_CREDENTIALS to: /Git/BAI-liveavatar/gateway/google-credentials.json
+🤖 Gemini Service Initialized with model: gemini-3-pro-preview
+🚀 Gateway running on http://localhost:3001
+Terminated

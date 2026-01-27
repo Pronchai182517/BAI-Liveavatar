@@ -2,7 +2,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 import { config } from "./config.js";
 
 // Use user-specified model
-const MODEL_NAME = "gemini-3-pro-preview";
+const MODEL_NAME = "gemini-2.0-flash";
 const genAI = new GoogleGenerativeAI(config.GEMINI_API_KEY || "key-placeholder");
 const model = genAI.getGenerativeModel({ model: MODEL_NAME });
 
@@ -21,7 +21,7 @@ Your role is to teach Dharma and Buddhism to students.
 export async function chat(userText: string): Promise<string> {
     try {
         if (!config.GEMINI_API_KEY) {
-            return "ขออภัย อาตมายังไม่ได้เชื่อมต่อกับ Gemini API (Missing Key)";
+            return "ขออภัย เรายังไม่ได้เชื่อมต่อกับ Gemini API (Missing Key)";
         }
 
         console.log(`🤖 Generating content with ${MODEL_NAME}...`);

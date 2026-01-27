@@ -20,21 +20,39 @@ app.post('/api/start', async (_req, res) => {
     console.log('🔄 Starting LiveAvatar session...');
 
     // 1. Get Token
-    const tokenData = await createSessionToken()
-    const { session_id, session_token } = tokenData
-    console.log(`✅ Session created: ${session_id}`);
+    let tokenData;
+    let sessionData;
 
-    // 2. Start Session (FULL mode)
-    const sessionData = await startSession(session_token)
-    const { livekit_url, livekit_client_token } = sessionData
-    console.log(`✅ Session started (FULL mode). LiveKit URL: ${livekit_url}`);
+    try {
+      tokenData = await createSessionToken()
+      const { session_id, session_token } = tokenData
+      console.log(`✅ Session created: ${session_id}`);
 
-    // 3. Return to frontend
-    res.json({
-      session_id,
-      livekit_url,
-      token: livekit_client_token,
-    });
+      // 2. Start Session (FULL mode)
+      sessionData = await startSession(session_token)
+      const { livekit_url, livekit_client_token } = sessionData
+      console.log(`✅ Session started (FULL mode). LiveKit URL: ${livekit_url}`);
+
+      // 3. Return to frontend
+      res.json({
+        session_id,
+        session_token, // Expose session token so frontend can pass it back for speak() commands
+        livekit_url,
+        token: livekit_client_token,
+        mode: 'ONLINE'
+      });
+
+    } catch (apiError: any) {
+      console.error('⚠️ LiveAvatar API failed (Offline Mode):', apiError.message);
+      // Fallback Mode
+      res.json({
+        session_id: `fallback-${Date.now()}`,
+        session_token: 'fallback-token',
+        livekit_url: '',
+        token: '',
+        mode: 'FALLBACK'
+      });
+    }
   } catch (e: any) {
     console.error('❌ Error starting session:', e.message);
     res.status(500).json({ error: e.message || 'Unknown error' });
@@ -43,32 +61,48 @@ app.post('/api/start', async (_req, res) => {
 
 /**
  * Chat Endpoint
- * User Text -> Gemini -> TTS -> Return text reply + audio
+ * User Text -> Gemini -> LiveAvatar.speak() -> Return text reply
  */
 app.post('/api/chat', async (req, res) => {
   try {
-    const { text, speed } = req.body;
+    const { text, session_id, session_token } = req.body;
 
-    if (!text) {
-      return res.status(400).json({ error: "Missing text" });
-    }
+    if (!text) return res.status(400).json({ error: "Missing text" });
+    if (!session_id || !session_token) return res.status(400).json({ error: "Missing session_id or session_token" });
 
-    console.log(`📩 Received chat: "${text}" (speed: ${speed ?? 1.0})`);
+    console.log(`📩 Received chat: "${text}"`);
 
-    // Ask Gemini
+    // 1. Ask Gemini
     const reply = await chat(text);
     console.log(`🤖 Gemini reply: "${reply}"`);
 
-    // Generate TTS audio (optional)
-    let audio: string | null = null;
+    // 2. Command Avatar to Speak (Native Voice ID)
+    let audioData = null;
+    let fallbackUsed = false;
+
     try {
-      const { textToSpeech } = await import('./tts.js');
-      audio = await textToSpeech(reply, speed ?? 1.0);
-    } catch (ttsErr: any) {
-      console.warn('⚠️ TTS skipped:', ttsErr.message);
+      const { speak } = await import('./liveavatar.js');
+      await speak(session_id, session_token, reply);
+      console.log('✅ Sent speak command to LiveAvatar');
+    } catch (speakError: any) {
+      console.warn('⚠️ Primary Avatar Speak API not available (switching to Fallback TTS):', speakError.message);
+
+      // Fallback: Generate Audio via Google TTS
+      try {
+        const { textToSpeech } = await import('./tts.js');
+        audioData = await textToSpeech(reply);
+        fallbackUsed = true;
+        console.log('✅ Generated fallback audio via Google TTS');
+      } catch (ttsError: any) {
+        console.error('❌ Fallback TTS also failed:', ttsError.message);
+      }
     }
 
-    res.json({ reply, audio });
+    res.json({
+      reply,
+      audio: audioData,
+      fallback: fallbackUsed
+    });
   } catch (e: any) {
     console.error('❌ Chat error:', e.message);
     res.status(500).json({ error: e.message || 'Unknown error' });

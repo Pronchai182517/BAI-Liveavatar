@@ -66,8 +66,9 @@ export async function startSession(sessionToken) {
 /* ------------------------------------------------------------------ */
 export async function speak(sessionId, sessionToken, text) {
     console.log(`🔊 Speaking: "${text}" on session ${sessionId}`);
-    // Using specific session speak endpoint with Bearer Token
-    const res = await fetch(`${BASE_URL}/v1/sessions/${sessionId}/speak`, {
+    // Using specific session task endpoint with Bearer Token
+    // Note: Endpoint typically is /task for sending commands like REPEAT
+    const res = await fetch(`${BASE_URL}/v1/sessions/${sessionId}/task`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
